@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\in\\mathbb{N}$, let $a(n)$ be the number of labeled simple graphs on the ordered vertex set $\\{1,\\ldots,n\\}$ with no pair of crossing edges and no pair of nesting edges.",
+      "id": "labeled-graph-count",
+      "lean_fragment": "noncomputable def A326244.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun E : Finset (Fin n × Fin n) => A326244.IsAvoiding E)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For edges $\\{i,j\\}$ and $\\{k,\\ell\\}$ with $i<j$ and $k<\\ell$, they cross if $i<k<j<\\ell$ or $k<i<\\ell<j$",
+      "id": "crossing",
+      "lean_fragment": "def A326244.Crossing {n : ℕ} (e f : Fin n × Fin n) : Prop :=\n  (e.1 < f.1 ∧ f.1 < e.2 ∧ e.2 < f.2) ∨\n    (f.1 < e.1 ∧ e.1 < f.2 ∧ f.2 < e.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "they nest if $i<k<\\ell<j$ or $k<i<j<\\ell$.",
+      "id": "nesting",
+      "lean_fragment": "def A326244.Nesting {n : ℕ} (e f : Fin n × Fin n) : Prop :=\n  (e.1 < f.1 ∧ f.1 < f.2 ∧ f.2 < e.2) ∨\n    (f.1 < e.1 ∧ e.1 < e.2 ∧ e.2 < f.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex labels are fixed. Isolated vertices are allowed, and edges sharing a vertex satisfy neither forbidden order.",
+      "id": "simple-graph-avoidance",
+      "lean_fragment": "def A326244.IsAvoiding {n : ℕ} (E : Finset (Fin n × Fin n)) : Prop :=\n  (∀ e ∈ E, e.1 < e.2) ∧\n    ∀ e ∈ E, ∀ f ∈ E, ¬ A326244.Crossing e f ∧ ¬ A326244.Nesting e f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$, the label set is empty.",
+      "id": "empty-label-set",
+      "lean_fragment": "noncomputable def A326244.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun E : Finset (Fin n × Fin n) => A326244.IsAvoiding E)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n>2$,\n$$a(n)=6a(n-1)-8a(n-2)+4a(n-3).$$",
+      "id": "universal-integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    (A326244.a n : ℤ) = 6 * A326244.a (n - 1) - 8 * A326244.a (n - 2) +\n      4 * A326244.a (n - 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a0e288b5045ac59b2a27839b648742490f663402",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition registers the literal graph count and its universal integer recurrence for natural indices greater than two. TrureTuring’s fixed theorem barker_a326244 supplies a proof of this same recurrence.",
+      "credit": "Gus Wiseman submitted A326244 on June 20, 2019. Colin Barker contributed the recurrence and equivalent generating function on June 28, 2019. The supplied TrureTuring archive records the historical conjecture heading, and the fixed theorem is credited to TrureTuring.",
+      "motivation": "OEIS A326244 asks for an exact enumeration of labeled simple graphs whose edges avoid both strict endpoint orders. Barker’s third-order recurrence determines the entire count sequence from the first three entries.",
+      "statement": "For $n\\in\\mathbb{N}$, let $a(n)$ be the number of labeled simple graphs on the ordered vertex set $\\{1,\\ldots,n\\}$ with no pair of crossing edges and no pair of nesting edges. For edges $\\{i,j\\}$ and $\\{k,\\ell\\}$ with $i<j$ and $k<\\ell$, they cross if $i<k<j<\\ell$ or $k<i<\\ell<j$, and they nest if $i<k<\\ell<j$ or $k<i<j<\\ell$.\n\nProve that for every $n>2$,\n$$a(n)=6a(n-1)-8a(n-2)+4a(n-3).$$",
+      "title": "Barker’s OEIS A326244 conjecture on noncrossing and nonnesting graphs"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题采用实际带标号简单图的计数，对所有大于二的自然数指标断言整数递推等式。固定提交中的 TrureTuring 定理 barker_a326244 给出同一递推式的证明。",
+      "credit": "Gus Wiseman 于 2019 年 6 月 20 日提交 A326244。Colin Barker 于同年 6 月 28 日给出递推式及等价的生成函数。随题提供的 TrureTuring 档案保存了当时的猜想署名，现有形式化证明归功于 TrureTuring。",
+      "motivation": "OEIS A326244 枚举同时避免交叉边对和嵌套边对的带标号简单图。Barker 给出的三阶递推关系与前三项初值共同确定整个计数数列。",
+      "statement": "对 $n\\in\\mathbb{N}$，设 $a(n)$ 为有序顶点集 $\\{1,\\ldots,n\\}$ 上既无交叉边对也无嵌套边对的带标号简单图数。对于满足 $i<j$、$k<\\ell$ 的两条边 $\\{i,j\\}$ 和 $\\{k,\\ell\\}$，若 $i<k<j<\\ell$ 或 $k<i<\\ell<j$，则这两条边交叉。若 $i<k<\\ell<j$ 或 $k<i<j<\\ell$，则这两条边嵌套。\n\n证明对所有 $n>2$ 都有\n$$a(n)=6a(n-1)-8a(n-2)+4a(n-3).$$",
+      "title": "Barker 的无交叉无嵌套图计数递推猜想（OEIS A326244）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101224-A8C0-BarkerA326244NoncrossingNonnestingGraphRecurrence",
+  "review_scope": {
+    "boundary_cases": "The empty label set has one graph, one vertex also has one, and two vertices have two. The first recurrence index is three. Shared endpoints do not satisfy a strict chain of four labels.",
+    "correspondence": {
+      "conclusion": "The target asserts the universal equality with coefficients 6, −8, and 4 and indices n−1, n−2, and n−3. Both language statements and the frozen Target agree with the second formula in Barker’s block.",
+      "correspondence": "The exact source class maps bijectively to the increasing-pair edge sets, with identical order tests and cardinality. Natural index subtraction agrees with the source for every n > 2. The explicit integer cast ensures ordinary signed arithmetic.",
+      "definitions": "The ordered source labels 1 through n correspond to Fin n by subtracting one, preserving every strict inequality. A finite set of increasing endpoint pairs gives exactly one graph. The two predicates encode the four forbidden strict endpoint orders, and the count filters all edge sets by their avoidance.",
+      "hypotheses": "The graph is simple, labeled, and allowed to have isolated vertices. All pairs of edges must avoid the two patterns. The recurrence holds at natural indices greater than two and is evaluated over the integers.",
+      "reviewer": "site-review-7FKPns9AoZ2NT-RthW5uMY9x3nPrDPHT_Zln2JrTNTE",
+      "scope": "The generating function at HTML line 251 is equivalent to the recurrence plus initial counts 1, 1, 2, which follow directly from the graph definition. The target registers the recurrence. The complement identity at line 247 follows from the graph class partition. There is no further independent open question in the entry.",
+      "source_statement": "OEIS A326244 NAME and COMMENTS (saved HTML lines 131 and 200) specify the graph class. FORMULA line 253 gives Colin Barker’s recurrence for n > 2, in the dated block beginning at line 249."
+    },
+    "dependencies": "Mathlib supplies Fin, Finset, cardinality and integer arithmetic. The solution cites the fixed source theorem with SHA 1161e97e2525bf5f234321685d4420c8c52f30a4. Its four definitions and universal recurrence type match the frozen target.",
+    "domains": "Vertices use the fixed ordered finite set Fin n, n is natural including zero, graph counts are natural, and the recurrence equality is in ℤ.",
+    "nonvacuity": "For every natural size the empty edge set is allowed. With n = 3 the recurrence applies, and it continues to apply to every larger natural size.",
+    "preparer": "site-publication-a0e288b5045ac59b2a27839b648742490f663402",
+    "reviewer": "site-review-7FKPns9AoZ2NT-RthW5uMY9x3nPrDPHT_Zln2JrTNTE",
+    "source_sha256": "60aabac5620317267775f4286a3fa8cd95d5ead4c7b23e2c18bfa967df042a1f",
+    "target_digest": "28cd676007c0ef80e93788f9e76ceef085e8157c25b32bf6dc73a7537b245361"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A326244, FORMULA, Colin Barker’s contribution dated June 28, 2019. The second line of that contribution reads “a(n) = 6*a(n-1) - 8*a(n-2) + 4*a(n-3) for n>2.” NAME and COMMENTS specify the graphs and the forbidden edge pairs. OFFSET is 0,3.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman submitted OEIS A326244. Colin Barker proposed its recurrence. TrureTuring’s barker_a326244 at the cited commit proves the recurrence for every natural index greater than two, using the count of the labeled simple graphs.",
+    "revision": "a0e288b5045ac59b2a27839b648742490f663402",
+    "sha256": "60aabac5620317267775f4286a3fa8cd95d5ead4c7b23e2c18bfa967df042a1f"
+  },
+  "source_digest": "60aabac5620317267775f4286a3fa8cd95d5ead4c7b23e2c18bfa967df042a1f",
+  "sources": {
+    "README.md": {
+      "sha256": "60aabac5620317267775f4286a3fa8cd95d5ead4c7b23e2c18bfa967df042a1f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Graph definitions adapted from TrureTuring at 1161e97e2525bf5f234321685d4420c8c52f30a4.\n\n/-- The two strict orders for crossing edges in OEIS A326244. -/\ndef A326244.Crossing {n : ℕ} (e f : Fin n × Fin n) : Prop :=\n  (e.1 < f.1 ∧ f.1 < e.2 ∧ e.2 < f.2) ∨\n    (f.1 < e.1 ∧ e.1 < f.2 ∧ f.2 < e.2)\n\n/-- The two strict orders for nesting edges in OEIS A326244. -/\ndef A326244.Nesting {n : ℕ} (e f : Fin n × Fin n) : Prop :=\n  (e.1 < f.1 ∧ f.1 < f.2 ∧ f.2 < e.2) ∨\n    (f.1 < e.1 ∧ e.1 < e.2 ∧ e.2 < f.2)\n\n/-- Each edge is stored once, as the pair with increasing labels. -/\ndef A326244.IsAvoiding {n : ℕ} (E : Finset (Fin n × Fin n)) : Prop :=\n  (∀ e ∈ E, e.1 < e.2) ∧\n    ∀ e ∈ E, ∀ f ∈ E, ¬ A326244.Crossing e f ∧ ¬ A326244.Nesting e f\n\nopen scoped Classical in\n/-- The count of simple graphs avoiding both orders on the fixed label set. -/\nnoncomputable def A326244.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun E : Finset (Fin n × Fin n) => A326244.IsAvoiding E)).card\n\n/-- Colin Barker's recurrence for OEIS A326244. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    (A326244.a n : ℤ) = 6 * A326244.a (n - 1) - 8 * A326244.a (n - 2) +\n      4 * A326244.a (n - 3)\n",
+    "state": "preparing",
+    "target_digest": "28cd676007c0ef80e93788f9e76ceef085e8157c25b32bf6dc73a7537b245361"
+  },
+  "target_id": "proposition"
+}
