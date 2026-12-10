@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101224-A8C0-BarkerA326244NoncrossingNonnestingGraphRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\in\\mathbb{N}$, let $a(n)$ be the number of labeled simple graphs on the ordered vertex set $\\{1,\\ldots,n\\}$ with no pair of crossing edges and no pair of nesting edges. For edges $\\{i,j\\}$ and $\\{k,\\ell\\}$ with $i<j$ and $k<\\ell$, they cross if $i<k<j<\\ell$ or $k<i<\\ell<j$, and they nest if $i<k<\\ell<j$ or $k<i<j<\\ell$.\n\nProve that for every $n>2$,\n$$a(n)=6a(n-1)-8a(n-2)+4a(n-3).$$",
+          "title": "Barker’s OEIS A326244 conjecture on noncrossing and nonnesting graphs",
+          "value": "Together with the initial counts 1, 1, and 2, the recurrence determines the number of graphs in the class at every size."
+        },
+        "zh": {
+          "statement": "对 $n\\in\\mathbb{N}$，设 $a(n)$ 为有序顶点集 $\\{1,\\ldots,n\\}$ 上既无交叉边对也无嵌套边对的带标号简单图数。对于满足 $i<j$、$k<\\ell$ 的两条边 $\\{i,j\\}$ 和 $\\{k,\\ell\\}$，若 $i<k<j<\\ell$ 或 $k<i<\\ell<j$，则这两条边交叉。若 $i<k<\\ell<j$ 或 $k<i<j<\\ell$，则这两条边嵌套。\n\n证明对所有 $n>2$ 都有\n$$a(n)=6a(n-1)-8a(n-2)+4a(n-3).$$",
+          "title": "Barker 的无交叉无嵌套图计数递推猜想（OEIS A326244）",
+          "value": "递推式与初值 1、1、2 一起确定了任意顶点数下符合条件的图数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "A326244, FORMULA, Colin Barker’s contribution dated June 28, 2019. The second line of that contribution reads “a(n) = 6*a(n-1) - 8*a(n-2) + 4*a(n-3) for n>2.” NAME and COMMENTS specify the graphs and the forbidden edge pairs. OFFSET is 0,3.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman submitted OEIS A326244. Colin Barker proposed its recurrence. TrureTuring’s barker_a326244 at the cited commit proves the recurrence for every natural index greater than two, using the count of the labeled simple graphs.",
+        "revision": "a0e288b5045ac59b2a27839b648742490f663402",
+        "sha256": "60aabac5620317267775f4286a3fa8cd95d5ead4c7b23e2c18bfa967df042a1f"
+      },
+      "state": "preparing",
+      "target_digest": "28cd676007c0ef80e93788f9e76ceef085e8157c25b32bf6dc73a7537b245361"
+    }
+  }
 }
