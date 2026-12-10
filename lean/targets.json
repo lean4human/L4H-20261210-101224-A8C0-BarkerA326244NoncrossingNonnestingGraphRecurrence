@@ -24,6 +24,30 @@
           "value": "递推式与初值 1、1、2 一起确定了任意顶点数下符合条件的图数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty label set has one graph, one vertex also has one, and two vertices have two. The first recurrence index is three. Shared endpoints do not satisfy a strict chain of four labels.",
+        "correspondence": {
+          "conclusion": "The target asserts the universal equality with coefficients 6, −8, and 4 and indices n−1, n−2, and n−3. Both language statements and the frozen Target agree with the second formula in Barker’s block.",
+          "correspondence": "The exact source class maps bijectively to the increasing-pair edge sets, with identical order tests and cardinality. Natural index subtraction agrees with the source for every n > 2. The explicit integer cast ensures ordinary signed arithmetic.",
+          "definitions": "The ordered source labels 1 through n correspond to Fin n by subtracting one, preserving every strict inequality. A finite set of increasing endpoint pairs gives exactly one graph. The two predicates encode the four forbidden strict endpoint orders, and the count filters all edge sets by their avoidance.",
+          "hypotheses": "The graph is simple, labeled, and allowed to have isolated vertices. All pairs of edges must avoid the two patterns. The recurrence holds at natural indices greater than two and is evaluated over the integers.",
+          "reviewer": "site-review-7FKPns9AoZ2NT-RthW5uMY9x3nPrDPHT_Zln2JrTNTE",
+          "scope": "The generating function at HTML line 251 is equivalent to the recurrence plus initial counts 1, 1, 2, which follow directly from the graph definition. The target registers the recurrence. The complement identity at line 247 follows from the graph class partition. There is no further independent open question in the entry.",
+          "source_statement": "OEIS A326244 NAME and COMMENTS (saved HTML lines 131 and 200) specify the graph class. FORMULA line 253 gives Colin Barker’s recurrence for n > 2, in the dated block beginning at line 249."
+        },
+        "dependencies": "Mathlib supplies Fin, Finset, cardinality and integer arithmetic. The solution cites the fixed source theorem with SHA 1161e97e2525bf5f234321685d4420c8c52f30a4. Its four definitions and universal recurrence type match the frozen target.",
+        "domains": "Vertices use the fixed ordered finite set Fin n, n is natural including zero, graph counts are natural, and the recurrence equality is in ℤ.",
+        "evidence": {
+          "audit_sha256": "c2f7b91b6d19cd3c4e709f91351a79d7a654b83d8cce602d59237812c490f570",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e11ca2b72b2e9b8f5f0b6e8271f39ee583d0a552a621f98cbbfc3298ed08e44"
+        },
+        "nonvacuity": "For every natural size the empty edge set is allowed. With n = 3 the recurrence applies, and it continues to apply to every larger natural size.",
+        "preparer": "site-publication-a0e288b5045ac59b2a27839b648742490f663402",
+        "reviewer": "site-review-7FKPns9AoZ2NT-RthW5uMY9x3nPrDPHT_Zln2JrTNTE",
+        "source_sha256": "60aabac5620317267775f4286a3fa8cd95d5ead4c7b23e2c18bfa967df042a1f",
+        "target_digest": "28cd676007c0ef80e93788f9e76ceef085e8157c25b32bf6dc73a7537b245361"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "a0e288b5045ac59b2a27839b648742490f663402",
         "sha256": "60aabac5620317267775f4286a3fa8cd95d5ead4c7b23e2c18bfa967df042a1f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28cd676007c0ef80e93788f9e76ceef085e8157c25b32bf6dc73a7537b245361"
     }
   }
